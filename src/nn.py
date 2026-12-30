@@ -42,6 +42,9 @@ def softmax(x):
 def binary_loss(logits, labels):
     """로짓에서 직접 BCE를 계산한다."""
     raw = logits.data
+    labels = np.asarray(labels, dtype=float)
+    if labels.shape != raw.shape:
+        raise ValueError('로짓과 레이블 모양이 일치해야 합니다.')
     p = np.exp(-np.logaddexp(0., -raw))
     value = np.mean(np.logaddexp(0., raw)-labels*raw)
     return Tensor._node(value, (logits,), lambda g: (g*(p-labels)/raw.size,))

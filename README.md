@@ -41,6 +41,6 @@ print(x.grad)  # [4. 6.]
 | He | .65202 | .05350 | .01177 | 100% |
 | Xavier | .64908 | .00616 | .00136 | 100% |
 
-Zero의 은닉 유닛은 같은 상태에서 출발하고 ReLU의 0 지점 기울기는 0으로 구현되어 가중치 갱신이 발생하지 않았습니다. MNIST 선택 실험은 1 epoch Test 정확도 **95.69%**를 기록했습니다. 단일 시드의 작은 XOR에서 Xavier가 가장 낮은 손실에 도달했습니다. [손실 곡선](outputs/initialization.png) · [검증 결과](outputs/results.json)
+Zero 초기화에서는 은닉 출력이 0이라 두 번째 층의 가중치 기울기가 0입니다. 두 번째 층의 가중치도 0이므로 은닉층까지 전달되는 기울기가 0입니다. XOR 레이블의 균형으로 출력 편향 기울기도 0입니다. MNIST 선택 실험은 1 epoch Test 정확도 **95.69%**를 기록했습니다. 단일 시드의 작은 XOR에서 Xavier가 가장 낮은 손실에 도달했습니다. [손실 곡선](outputs/initialization.png) · [검증 결과](outputs/results.json)
 
 [학습 노트](doc/학습_가이드.md) · [교차 검증 기록](PROJECT_REVIEW.md)
